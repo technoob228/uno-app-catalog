@@ -86,7 +86,7 @@ services:
     volumes:
       - /home/unowork:/home/unowork
   notetaker:
-    image: ghcr.io/technoob228/uno-notetaker:0.8.0
+    image: ghcr.io/technoob228/uno-notetaker:0.8.1
     restart: unless-stopped
     depends_on:
       uno-dirs: {condition: service_completed_successfully}
@@ -121,7 +121,7 @@ services:
   # запускается с --disable-dev-shm-usage (не упирается в 64 МБ /dev/shm) и без
   # своей песочницы (по умолчанию Playwright), так что user namespaces не нужны.
   bot:
-    image: ghcr.io/technoob228/uno-notetaker-bot:0.8.0
+    image: ghcr.io/technoob228/uno-notetaker-bot:0.8.1
     restart: unless-stopped
     depends_on: [notetaker]
     environment:
