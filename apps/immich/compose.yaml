@@ -4,7 +4,8 @@
 # установке, порт открывается только после этого — см. lib/README-gate.md.
 # Образы — из официального compose релиза v3.2.2 (postgres закреплён digest'ом).
 # Вход через аккаунт Uno — OAuth Immich, включает sso (uno-sso.mjs); пароль
-# админа из карточки остаётся: <адрес>/auth/login?autoLaunch=0.
+# админа из карточки остаётся: <адрес>/auth/login?autoLaunch=0. Алгоритм подписи
+# sso берёт у Uno на каждом запуске (проверка: node --test apps/immich/uno-sso.test.mjs).
 name: uno-immich
 services:
   immich-server:
